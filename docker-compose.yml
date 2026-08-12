@@ -1,0 +1,13 @@
+services:
+  todo-app:
+    build: .
+    container_name: todo-app
+    restart: unless-stopped
+    environment:
+      DB_PASSWORD: Linolino32**
+    networks:
+      - webnet
+
+networks:
+  webnet:
+    external: true

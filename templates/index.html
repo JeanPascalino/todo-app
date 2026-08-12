@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ma Todo List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Ma Todo List</h1>
+        <form action="/add" method="POST" class="add-form">
+            <input type="text" name="title" placeholder="Nouvelle tâche..." required>
+            <button type="submit">Ajouter</button>
+        </form>
+        <ul class="task-list">
+            {% for id, title, done in tasks %}
+            <li class="{{ 'done' if done else '' }}">
+                <form action="/toggle/{{ id }}" method="POST" class="toggle-form">
+                    <button type="submit" class="check-btn">{{ '✓' if done else '○' }}</button>
+                </form>
+                <span>{{ title }}</span>
+                <form action="/delete/{{ id }}" method="POST" class="delete-form">
+                    <button type="submit" class="delete-btn">🗑️</button>
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

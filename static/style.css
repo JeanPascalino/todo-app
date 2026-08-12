@@ -1,0 +1,75 @@
+body {
+    font-family: sans-serif;
+    background: #1a1a2e;
+    color: white;
+    display: flex;
+    justify-content: center;
+    padding-top: 60px;
+}
+
+.container {
+    width: 400px;
+}
+
+h1 {
+    text-align: center;
+    color: #4dd0e1;
+}
+
+.add-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.add-form input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+.add-form button {
+    padding: 10px 15px;
+    background: #4dd0e1;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.task-list {
+    list-style: none;
+    padding: 0;
+}
+
+.task-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #16213e;
+    margin-bottom: 8px;
+    border-radius: 5px;
+}
+
+.task-list li.done span {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.task-list li span {
+    flex: 1;
+}
+
+.check-btn, .delete-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.toggle-form, .delete-form {
+    display: inline;
+}
